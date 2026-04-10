@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env-configmap-coll-e37b19861028429d83e77db0e2bfcb95-deployment-78664583-9809-4dbb-a1e2-c1bc3ccef36d
+  namespace: apps-prod
+data:
+    AUTH_P_EXISTING_DB: "True"
+    AUTH_P_TABLE_NAME: "mayson_platform_auth"
+    AUTH_P_TABLE_OPTION: "email"
+    AUTH_P_IDENTITY_KEY: "email"
+    AUTH_P_PASSWORD_KEY: "password"
+    AUTH_P_ENCRYPTION: "HS256"
+    AUTH_P_SECRET_KEY: "gvgvvcvyvyv768gyuv"
+    AUTH_P_TOKEN_EXPIRY: "3600"
+    AUTH_P_ENABLED_METHODS: "PASS,SSO_GOOGLE,PASS_2FA_EMAIL"

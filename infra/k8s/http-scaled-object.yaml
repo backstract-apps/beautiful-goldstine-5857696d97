@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: beautiful-goldstine-5857696d97-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-eeb0e4-coll-e37b19861028429d83e77db0e2bfcb95/ # e.g. /infallible-naveen-... beautiful-goldstine-5857696d97/
+  scaleTargetRef:
+    name: beautiful-goldstine-5857696d97-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: beautiful-goldstine-5857696d97-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
